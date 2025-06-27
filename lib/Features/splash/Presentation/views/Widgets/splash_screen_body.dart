@@ -17,6 +17,7 @@ class SplashScreenBody extends StatelessWidget {
           height: 50.h,
           width: 50.w,
         ),
+        Text('Read Free Books')
       ],
     );
   }

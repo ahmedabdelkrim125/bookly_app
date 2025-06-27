@@ -22,7 +22,7 @@ class BooklyApp extends StatelessWidget {
               minTextAdapt: true,
               splitScreenMode: true,
               child: GetMaterialApp(
-                theme: ThemeData().copyWith(
+                theme: ThemeData.dark().copyWith(
                   scaffoldBackgroundColor: ThemeColor.colorPrimary,
                 ),
                 debugShowCheckedModeBanner: false,
