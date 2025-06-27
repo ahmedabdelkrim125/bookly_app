@@ -1,7 +1,7 @@
-import 'package:bookly/core/utils/assets.dart';
+import 'package:bookly/Features/splash/Presentation/views/Widgets/animated_logo.dart';
+import 'package:bookly/Features/splash/Presentation/views/Widgets/animated_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class SplashScreenBody extends StatefulWidget {
   const SplashScreenBody({super.key});
@@ -10,37 +10,45 @@ class SplashScreenBody extends StatefulWidget {
   State<SplashScreenBody> createState() => _SplashScreenBodyState();
 }
 
-class _SplashScreenBodyState extends State<SplashScreenBody> with SingleTickerProviderStateMixin {
-  late AnimationController animationController;
-  late Animation<Offset> slidingTextAnimation;
-  late Animation<Offset> slidingAninmation;
-  @override
+class _SplashScreenBodyState extends State<SplashScreenBody>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<Offset> _logoSlideAnimation;
+  late Animation<Offset> _textSlideAnimation;
+
   @override
   void initState() {
     super.initState();
-    animationController = AnimationController(
+    _initAnimations();
+    _controller.forward();
+  }
+
+  void _initAnimations() {
+    _controller = AnimationController(
       vsync: this,
-      duration: Duration(
-        milliseconds: 1500,
-      ),
+      duration: const Duration(seconds: 3),
     );
-    slidingAninmation = Tween<Offset>(
-      begin: Offset(-2.0, 0),
-      end: Offset(0, 0),
+
+    _logoSlideAnimation = _createSlideAnimation(begin: const Offset(-2, 0));
+    _textSlideAnimation = _createSlideAnimation(begin: const Offset(2, 0));
+  }
+
+  Animation<Offset> _createSlideAnimation({required Offset begin}) {
+    return Tween<Offset>(
+      begin: begin,
+      end: Offset.zero,
     ).animate(
       CurvedAnimation(
-        parent: animationController,
+        parent: _controller,
         curve: Curves.easeOut,
       ),
     );
-    slidingTextAnimation = Tween<Offset>(
-      begin: Offset(2.0, 0),
-      end: Offset(0, 0),
-    ).animate(CurvedAnimation(
-      parent: animationController,
-      curve: Curves.easeOut,
-    ));
-    animationController.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -50,32 +58,9 @@ class _SplashScreenBodyState extends State<SplashScreenBody> with SingleTickerPr
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SlideTransition(
-          position: slidingAninmation,
-          child: SvgPicture.asset(
-            Assets.logo,
-            height: 50.h,
-            width: 50.w,
-          ),
-        ),
-        SlideTransition(
-          position: slidingTextAnimation,
-          child: Text(
-            'Read Free Books',
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontFamily: 'NotoNastaliqUrdu',
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ),
+        AnimatedLogo(animation: _logoSlideAnimation),
+        AnimatedText(animation: _textSlideAnimation),
       ],
     );
-  }
-
-  @override
-  void dispose() {
-    animationController.dispose(); // مهم جدًا لتوفير الذاكرة
-    super.dispose();
   }
 }
