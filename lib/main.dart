@@ -1,12 +1,26 @@
+import 'package:bookly/Features/Home/Presentation/view_models/fetch_books/fetch_books_cubit.dart';
 import 'package:bookly/Features/splash/Presentation/views/splash_screen.dart';
+import 'package:bookly/core/api/dio_consumer.dart';
 import 'package:bookly/core/utils/theme_color.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 void main() {
-  runApp(const BooklyApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => FetchBooksCubit(DioConsumer(dio: Dio())),
+        ),
+      ],
+      child: const BooklyApp(),
+    ),
+  );
 }
+
 
 class BooklyApp extends StatelessWidget {
   const BooklyApp({super.key});
