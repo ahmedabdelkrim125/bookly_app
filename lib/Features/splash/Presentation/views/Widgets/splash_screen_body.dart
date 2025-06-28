@@ -1,7 +1,10 @@
+import 'package:bookly/Features/Home/Presentation/view/home_screen.dart';
 import 'package:bookly/Features/splash/Presentation/views/Widgets/animated_logo.dart';
 import 'package:bookly/Features/splash/Presentation/views/Widgets/animated_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
 
 class SplashScreenBody extends StatefulWidget {
   const SplashScreenBody({super.key});
@@ -20,6 +23,14 @@ class _SplashScreenBodyState extends State<SplashScreenBody>
   void initState() {
     super.initState();
     _initAnimations();
+    Future.delayed(
+      Duration(seconds: 4),
+      () {
+        Get.to(
+          () => HomeScreen(),
+        );
+      },
+    );
     _controller.forward();
   }
 
