@@ -4,6 +4,7 @@ import 'package:bookly/core/api/dio_consumer.dart';
 import 'package:bookly/core/utils/theme_color.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
@@ -37,6 +38,14 @@ class BooklyApp extends StatelessWidget {
               child: GetMaterialApp(
                 theme: ThemeData.dark().copyWith(
                   scaffoldBackgroundColor: ThemeColor.colorPrimary,
+                  appBarTheme: AppBarTheme(
+                    backgroundColor: ThemeColor.colorPrimary,
+                    elevation: 0,
+                    systemOverlayStyle: SystemUiOverlayStyle(
+                      statusBarColor: ThemeColor.colorPrimary,
+                      statusBarIconBrightness: Brightness.light,
+                    ),
+                  ),
                 ),
                 debugShowCheckedModeBanner: false,
                 home: SplashScreen(),

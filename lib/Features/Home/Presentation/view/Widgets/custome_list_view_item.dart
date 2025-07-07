@@ -1,14 +1,23 @@
+import 'package:bookly/core/utils/assets.dart';
 import 'package:flutter/material.dart';
 
-class CustomeListViewItem extends StatelessWidget {
-  const CustomeListViewItem({super.key});
+class FeatureListViewItem extends StatelessWidget {
+  const FeatureListViewItem({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadiusGeometry.circular(18),
-      child: Image.network(
-        'https://books.google.com/books/content?id=OuW5dC2O99AC&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api',
+    return AspectRatio(
+      aspectRatio: 2.7 / 4,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          image: DecorationImage(
+            fit: BoxFit.fill,
+            image: AssetImage(
+              Assets.image,
+            ),
+          ),
+        ),
       ),
     );
   }
