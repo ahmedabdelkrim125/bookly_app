@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 abstract class Style {
   static TextStyle titleMedim = TextStyle(
     fontSize: 18.sp,
-    fontFamily: 'Montserrat-SemiBold',
+    fontFamily: kMontserratSemiBold,
   );
   static const textStyle18 = TextStyle(
     fontSize: 18,
@@ -15,7 +15,7 @@ abstract class Style {
   static const textStyle20 = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.normal,
-    fontFamily: kGTSectraFine,
+    fontFamily: kGTSectraFineRegular,
   );
 
   static const textStyle14 = TextStyle(

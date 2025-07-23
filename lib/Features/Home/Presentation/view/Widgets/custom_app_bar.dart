@@ -1,7 +1,9 @@
+import 'package:bookly/core/utils/app_router.dart';
 import 'package:bookly/core/utils/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({super.key});
@@ -49,7 +51,9 @@ class _SearchIcon extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(right: 16.w),
       child: IconButton(
-        onPressed: () {},
+        onPressed: () {
+          context.push(AppRouter.kSearch);
+        },
         icon: SvgPicture.asset(
           Assets.iconSearch,
           height: 22.sp,

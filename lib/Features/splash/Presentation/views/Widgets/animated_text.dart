@@ -1,3 +1,4 @@
+import 'package:bookly/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -15,7 +16,7 @@ class AnimatedText extends StatelessWidget {
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 20.sp,
-          fontFamily: 'NotoNastaliqUrdu',
+          fontFamily: kNotoNastaliqUrdu,
         ),
       ),
     );

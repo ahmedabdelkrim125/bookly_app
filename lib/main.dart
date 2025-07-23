@@ -1,13 +1,12 @@
 import 'package:bookly/Features/Home/Presentation/view_models/fetch_books/fetch_books_cubit.dart';
-import 'package:bookly/Features/splash/Presentation/views/splash_screen.dart';
 import 'package:bookly/core/api/dio_consumer.dart';
+import 'package:bookly/core/utils/app_router.dart';
 import 'package:bookly/core/utils/theme_color.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 void main() {
   runApp(
@@ -35,7 +34,8 @@ class BooklyApp extends StatelessWidget {
               designSize: Size(360, 690),
               minTextAdapt: true,
               splitScreenMode: true,
-              child: GetMaterialApp(
+              child: MaterialApp.router(
+                routerConfig: AppRouter.router,
                 theme: ThemeData.dark().copyWith(
                   scaffoldBackgroundColor: ThemeColor.colorPrimary,
                   appBarTheme: AppBarTheme(
@@ -48,7 +48,7 @@ class BooklyApp extends StatelessWidget {
                   ),
                 ),
                 debugShowCheckedModeBanner: false,
-                home: SplashScreen(),
+                // home: SplashScreen(),
               ),
             );
           },
